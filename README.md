@@ -62,3 +62,19 @@ Initial implementation should **audit data and scientific feasibility before cla
 - [ ] Research platform deployed and tested
 
 All results will be reported with provenance and limitations.
+
+### Foundation checks
+
+From the repository root with Python 3.11 or 3.12:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+bash scripts/check.sh
+```
+
+The smoke check uses synthetic metadata. For an approved local copy of
+RxRx3-core metadata, run `cellscope-audit /path/to/metadata.csv`. See the
+[access audit](docs/data/dataset_access_audit.md) and [status tracker](docs/status.md)
+before running any dataset or modeling work.
