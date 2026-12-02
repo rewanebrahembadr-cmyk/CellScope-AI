@@ -1,0 +1,6 @@
+source,doi_or_url,relevance,evidence_boundary
+Recursion EFAAR benchmark,https://doi.org/10.1101/2022.12.09.519400,Perturbation retrieval and reference methodology,Sampled alternatives can be unmeasured pairs
+Masked Autoencoders for Microscopy CVPR 2024,https://arxiv.org/abs/2404.10242,Cellular morphology representation,Verify exact OpenPhenom lineage separately
+ChEMBL Database in 2023,https://doi.org/10.1093/nar/gkad1028,Curated compound bioactivity,Assay endpoints and target confidence vary
+BindingDB in 2015,https://doi.org/10.1093/nar/gkv1072,Protein ligand measurement provenance,Unreported pairs remain unknown
+IUPHAR BPS Guide to Pharmacology in 2024,https://doi.org/10.1093/nar/gkad944,Ligand and target identifiers,Verify entity mappings and terms

@@ -1,0 +1,6 @@
+web/node_modules
+web/.next
+web/*.tsbuildinfo
+preview/.preview
+**/.env*
+**/__pycache__

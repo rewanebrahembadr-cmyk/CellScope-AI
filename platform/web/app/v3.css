@@ -1,0 +1,37 @@
+/* Workspace instruments share the Botanical Precision tokens with the landing page. */
+.sidebar nav button { display: flex; align-items: center; gap: .6rem; }
+.sidebar nav button svg { flex: none; }
+.global-compound-search { position: relative; max-width: 26rem; margin: .8rem 0 1rem; }
+.global-compound-search input { min-width: 0; width: 100%; }
+.global-compound-results { border: 1px solid var(--line); padding: .45rem; }
+.global-compound-results button { display: flex; width: 100%; gap: .5rem; justify-content: space-between; color: inherit; background: transparent; border: 0; padding: .65rem; text-align: left; cursor: pointer; }
+.global-compound-results button:hover, .global-compound-results button:focus-visible { background: var(--line); }
+.global-compound-results span { font: .7rem var(--technical); overflow-wrap: anywhere; }
+.architecture-v3 { border: 1px solid var(--line); padding: clamp(1rem,3vw,2.5rem); margin: 1rem 0; }
+.architecture-heading { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem; }
+.architecture-heading h2 { font: clamp(2rem,4vw,3rem)/1.03 var(--editor); margin: .25rem 0 0; }
+.architecture-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .7rem; }
+.architecture-grid button { min-height: 6.1rem; display: grid; justify-items: start; gap: .38rem; padding: .8rem; color: inherit; text-align: left; background: transparent; border: 1px solid var(--line); cursor: pointer; }
+.architecture-grid button[aria-pressed=true] { border-color: currentColor; background: var(--line); }
+.architecture-grid small { font: .75rem var(--technical); }
+.architecture-grid small[data-status=Evaluated]::before { content: "● "; }
+.architecture-grid small[data-status=Blocked]::before { content: "◌ "; }
+.architecture-detail { border-left: 3px solid #B96D40; margin-top: 1rem; padding: .65rem 1rem; animation: architecture-enter .25s ease-out; }
+.architecture-detail p { margin: .25rem 0 0; }
+.artifact-projection { display: block; width: 100%; max-height: 28rem; margin-top: .75rem; }
+.artifact-projection circle[data-selected=true] { fill: #B96D40; stroke: currentColor; }
+@keyframes architecture-enter { from { opacity: .55; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media(max-width: 600px) { .architecture-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(prefers-reduced-motion: reduce) { .architecture-detail { animation: none; } }
+
+.global-compound-search input::placeholder { color: var(--muted); }
+.v2-chart, .panel { color: var(--ink); }
+@media(prefers-reduced-motion: reduce) {
+  .v2-view, .v2-loading span { animation: none; }
+  .v2-bar-track span { transition: none; }
+}
+
+/* Imported identifiers and provenance can exceed the available inline space. */
+.workspace-main .fine, .workspace-main .mono, .workspace-main .plain-list li,
+.workspace-main .evidence-list li, .workspace-main summary { overflow-wrap: anywhere; }
+.workspace-main pre { max-inline-size: 100%; overflow: auto; }

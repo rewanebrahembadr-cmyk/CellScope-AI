@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "source": "User-provided Drive copies. Provider revision and repack provenance pending.",
+  "license_status": "Pending asset-specific review.",
+  "inputs": {
+    "metadata_rxrx3_core.csv": {
+      "sha256": null,
+      "bytes": null
+    },
+    "OpenPhenom_rxrx3_core_embeddings.part1.rar": {
+      "sha256": null,
+      "bytes": null
+    },
+    "OpenPhenom_rxrx3_core_embeddings.part2.rar": {
+      "sha256": null,
+      "bytes": null
+    }
+  },
+  "extracted_member_basename": "OpenPhenom_rxrx3_core_embeddings.parquet",
+  "provider_documentation": {
+    "dataset": "https://huggingface.co/datasets/recursionpharma/rxrx3-core",
+    "license": "https://huggingface.co/datasets/recursionpharma/rxrx3-core/blob/main/LICENSE",
+    "overview": "https://www.rxrx.ai/rxrx3-core",
+    "documented_concentration_unit": "micromolar",
+    "documented_cell_type": "HUVEC",
+    "plate_identifier_scope": "experiment"
+  }
+}

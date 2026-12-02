@@ -1,0 +1,4 @@
+well_id,treatment,perturbation_type,experiment_name,concentration
+synthetic-a,fixture-compound,COMPOUND,fixture-run-a,1.0
+synthetic-b,fixture-compound,COMPOUND,fixture-run-b,1
+synthetic-c,fixture-gene,CRISPR,fixture-run-b,

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: cellscope-private-research-api
+    runtime: docker
+    plan: free
+    rootDir: platform/api
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: 'off'
+    healthCheckPath: /ready
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: CELLSCOPE_RESEARCH_TOKEN
+        sync: false
+      - key: CELLSCOPE_IMPORT_TOKEN
+        sync: false
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"

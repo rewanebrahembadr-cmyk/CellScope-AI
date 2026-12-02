@@ -1,0 +1,60 @@
+{
+  "source": "advanced_validation.json",
+  "run": "advanced-20261201T121049239066Z",
+  "source_version": "V03",
+  "split_sha256": "fafd2b42cbda1c04945fc6f52931bf6c61761ec97a52c4aa7d1b82a92959d2ed",
+  "label_policy": "Historical rule-based IC50 candidates; not independently reviewed",
+  "split": "validation",
+  "n": 64,
+  "test_status": "not evaluated in advanced run",
+  "selected": "chem_knn",
+  "models": [
+    {
+      "id": "chem_knn",
+      "seeds": 1,
+      "ap": 0.3049072141126882,
+      "ci": [
+        0.21746154626918615,
+        0.40629552696870885
+      ],
+      "r5": 0.31475074404761905,
+      "r10": 0.39464285714285713,
+      "mrr": 0.3660109826127005
+    },
+    {
+      "id": "gnn",
+      "seeds": 3,
+      "ap": 0.03375512673961875,
+      "ci": [
+        0.019382597744258642,
+        0.05430851666292198
+      ],
+      "r5": 0.047699652777777775,
+      "r10": 0.0968563988095238,
+      "mrr": 0.051440726438769985
+    },
+    {
+      "id": "gated_fusion",
+      "seeds": 3,
+      "ap": 0.09521991968564633,
+      "ci": [
+        0.03920389859190321,
+        0.1626615538635518
+      ],
+      "r5": 0.08860987103174603,
+      "r10": 0.10228174603174603,
+      "mrr": 0.11538600742647633
+    }
+  ],
+  "gates": {
+    "morphology": 0.02142516616731882,
+    "fingerprint": 0.9519469539324442,
+    "graph": 0.026627811292807262
+  },
+  "ablation": {
+    "method": "inference masking without retraining",
+    "without_morphology": 0.08124941848382827,
+    "without_fingerprint": 0.02035745344851038,
+    "without_graph": 0.09347537712501329
+  }
+}

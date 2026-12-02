@@ -1,0 +1,17 @@
+{
+  "id": "cellscope-team-summary",
+  "revision": "reported-v1",
+  "source": "Project lead supplied frozen handoff cohort and validation reconstruction summaries",
+  "status": "team_reported",
+  "morphology_dimensions": 384,
+  "partitions": [
+    {"split": "Training", "wells": 36674, "groups": 1118},
+    {"split": "Validation", "wells": 7734, "groups": 239},
+    {"split": "Test", "wells": 7974, "groups": 239}
+  ],
+  "metrics": [
+    {"model": "Fingerprint", "value": 0.9776806831},
+    {"model": "Molecular graph", "value": 0.9838947654},
+    {"model": "Adaptive gated fusion", "value": 0.9917887449}
+  ]
+}

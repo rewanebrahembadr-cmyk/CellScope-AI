@@ -1,0 +1,12 @@
+field,table,meaning
+well_id,processed data and morphology,Exact well join key
+treatment,processed data,Original provider perturbation label
+structural_group,processed compounds and splits,Conservative parent structure used for grouping
+canonical_structure,processed compounds and chemistry,RDKit canonical authorized input
+split,data_splits,Fixed train validation or test assignment
+experiment_plate,processed data,Composite experiment-local plate identifier
+embedding,morphology and gene profiles,Original OpenPhenom feature order
+reported_gene,gene profiles and gene crosswalk,Reviewed local gene name
+concentration,dose features,Raw provider field documented in micromolar
+log10_dose_um,dose features,Populated only when local units and comparability are verified
+morgan_2048,molecular features,Morgan radius 2 bit vector in generator order

@@ -1,0 +1,41 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: ${CELLSCOPE_DATABASE_URL:?Set a private PostgreSQL connection URL}
+      CELLSCOPE_IMPORT_TOKEN: ${CELLSCOPE_IMPORT_TOKEN:?Set a separate internal artifact import token}
+      CELLSCOPE_RESEARCH_TOKEN: ${CELLSCOPE_RESEARCH_TOKEN:?Set an internal research token}
+    ports:
+      - "127.0.0.1:8100:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  db:
+    build: ./db
+    environment:
+      POSTGRES_DB: cellscope
+      POSTGRES_USER: cellscope
+      POSTGRES_PASSWORD: ${CELLSCOPE_DB_PASSWORD:?Set a local database password}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cellscope -d cellscope"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - cellscope_pg:/var/lib/postgresql/data
+volumes:
+  cellscope_pg:
