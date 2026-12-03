@@ -1,5 +1,7 @@
 # Private cloud deployment checklist
 
+> **Status, 3 December 2026:** the platform is deployed to production at https://cellscope-ai-gilt.vercel.app, backed by a separate FastAPI project and Neon PostgreSQL. The Preview-only procedure below describes the earlier private rollout and is kept for reference.
+
 The validated local architecture is Next.js behind same-origin rewrites,
 FastAPI, and a private PostgreSQL instance. Deploy the web app to Vercel
 as a **Preview deployment** from the checked-out source revision. Link the

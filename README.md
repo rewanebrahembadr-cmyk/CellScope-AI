@@ -88,7 +88,7 @@ flowchart LR
 
 **Website:** [cellscope-ai-gilt.vercel.app](https://cellscope-ai-gilt.vercel.app) · research workspace at [/workspace](https://cellscope-ai-gilt.vercel.app/workspace)
 
-Production deployment verified on 3 December 2026: all 18 workspace modules were tested in the hosted environment, alongside authentication, note persistence, report export, responsive layouts at phone and tablet widths, and the offline fallback.
+Production deployment verified on 3 December 2026: all 18 workspace modules were tested in the hosted environment, alongside authentication, note persistence, report export, responsive layouts at phone and tablet widths, and the offline fallback. The frontend with the public demonstration was redeployed the same day and re-verified in a fresh browser session without a token.
 
 **Deployment architecture**
 
@@ -109,8 +109,8 @@ flowchart LR
 **Access**
 
 - The landing page, methodology, and recorded **Model Comparison** are public.
-- In this source revision, **Open workspace** starts with a public demonstration. Choose **Explore example molecules** for computed conformers or **View recorded evaluation** for historical validation results. This mode requires no catalog token or research API connection. The hosted site may show the previous access flow until the frontend is redeployed.
-- Research data in the workspace requires a research access token. The project team issues it privately to authorized evaluators. Open **Workspace → Internal access**, enter the token and select **Connect catalog**. **Return to public demo** clears the active research session in this source revision.
+- **Open workspace** starts with a public demonstration. Choose **Explore example molecules** for computed conformers or **View recorded evaluation** for historical validation results. This mode requires no catalog token or research API connection. This flow was redeployed and verified on the hosted site on 3 December 2026.
+- Research data in the workspace requires a research access token. The project team issues it privately to authorized evaluators. Open **Workspace → Internal access**, enter the token and select **Connect catalog**. **Return to public demo** clears the active research session.
 - Tokens are never published in this repository. Without a token, research endpoints return HTTP 401.
 
 **What each part of the platform shows**
@@ -144,8 +144,11 @@ The hosted deployment does not serve Chemical KNN ranking. Both KNN options stay
 ## Academic submission
 
 [Scientific report (PDF)](docs/submission/CellScope-AI-Final-Report.pdf) ·
-[Presentation](docs/submission/CellScope-AI-Final-Presentation.pptx) ·
+[Scientific report (DOCX)](docs/submission/CellScope-AI-Final-Report.docx) ·
+[Presentation (PPTX)](docs/submission/CellScope-AI-Final-Presentation.pptx) ·
+[Presentation (PDF)](docs/submission/CellScope-AI-Final-Presentation.pdf) ·
 [Master notebook](notebooks/CellScope_AI.ipynb) ·
+[Recorded execution outputs](notebooks/recorded_outputs/PROVENANCE.md) ·
 [Team contributions](docs/submission/team_contributions.md)
 
 ## Acknowledgments

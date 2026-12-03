@@ -144,7 +144,7 @@ The Colab replay report confirms exact checkpoint-array alignment, matching vali
 | Recall@10 | 0.394643 | 0.399259 |
 | MRR | 0.366011 | 0.312972 |
 
-Chemical KNN (k=10) is the reproduced historical selection. Advanced GNN and gated fusion ranking experiments are completed; see the comparison below. Historical KNN is available in the authenticated research workspace. Historical test is not a fresh independent holdout. The existing cosine demo remains a separate method. Historical research deployment does not confer independent assay review.
+Chemical KNN (k=10) is the reproduced historical selection. Advanced GNN and gated fusion ranking experiments are completed; see the comparison below. Historical KNN was served in the private authenticated research workspace; the hosted deployment does not serve it, and both KNN options are disabled there until a reviewed replay artifact is imported. Historical test is not a fresh independent holdout. The existing cosine demo remains a separate method. Historical research deployment does not confer independent assay review.
 
 ## Completed advanced ranking comparison — December 1
 

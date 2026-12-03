@@ -1,5 +1,7 @@
 # Cloud deployment handoff
 
+> **Status, 3 December 2026:** the platform is deployed to production at https://cellscope-ai-gilt.vercel.app, backed by a separate FastAPI project and Neon PostgreSQL. The Preview-only procedure below describes the earlier private rollout and is kept for reference.
+
 Keep cloud services private until the project owner approves access and
 publication. The supported Vercel path is a CLI Preview deployment of the
 checked-out development revision. The production and GitHub default branches

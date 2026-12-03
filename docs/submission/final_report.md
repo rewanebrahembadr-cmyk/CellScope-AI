@@ -19,7 +19,7 @@ CellScope AI studies whether morphology and chemical structure can improve the r
 
 The team reported 222,601 aligned wells with 384 OpenPhenom coordinates. The V03 handoff retained 52,382 compound wells in 1,596 structural groups, assigning 1,118 to training, 239 to validation and 239 to test. The full CRISPR query cohort contained 76,629 wells. The bounded V03 demonstration contains 40 original-space compound profiles and 734 literal reported gene references. The PCA is fitted on the bounded training profiles. Raw microscopic images, input Parquets and checkpoints are distributed only under applicable access and reuse terms.
 
-The 14-phase notebook documents provenance and features. Reproduction requires authorized provider inputs, the frozen V03 handoff, and the original model and replay files as documented.
+The 14-phase notebook documents provenance and features. The original Colab outputs of phases 01–06 were not retained. Saved tables and figures from the archived executed modeling, advanced-validation and replay notebooks (phases 07–12) are reproduced verbatim in the notebook, each with its source and SHA-256. Reproduction requires authorized provider inputs, the frozen V03 handoff, and the original model and replay files as documented.
 
 ## Methods
 
@@ -36,7 +36,7 @@ Chemical KNN uses 2,048-bit Morgan fingerprints, Tanimoto similarity, kth-neighb
 | GNN validation | 0.033755 | 0.047700 | 0.096856 | 0.051441 |
 | Adaptive gated fusion validation | 0.095220 | 0.088610 | 0.102282 | 0.115386 |
 
-Validation used 64 eligible compounds. Historical Chemical KNN test used 60 compounds. Its recorded Macro AP bootstrap interval is [0.171080, 0.330658]. The archive replay matched both checkpoint arrays and the original validation/test metrics and intervals. Authenticated serving verified 124 frozen compounds and all 600 saved test top-ten positions. Host NumPy ordered 159 tied positions differently, so the service preserves the original archived order for score-equivalent test ties after verification.
+Validation used 64 eligible compounds. Historical Chemical KNN test used 60 compounds. Its recorded Macro AP bootstrap interval is [0.171080, 0.330658]. The archive replay matched both checkpoint arrays and the original validation/test metrics and intervals. In a private deployment, authenticated serving verified 124 frozen compounds and all 600 saved test top-ten positions. Host NumPy ordered 159 tied positions differently, so the service preserves the original archived order for score-equivalent test ties after verification.
 
 The separate lead reconstruction experiment reported validation cosine of 0.977681 for fingerprints, 0.983895 for graph and 0.991789 for adaptive fusion. These values measure feature reconstruction. The historical Fusion MLP test AP was 0.042870 under the historical protocol. The newer GNN and adaptive gated fusion were evaluated on validation only.
 
@@ -52,7 +52,16 @@ KNN explanations show additive contributions from training neighbors. Cosine exp
 
 ## Tracking and deployment
 
-The six original neural checkpoint records link saved run IDs, validation AP, best epochs and verified hashes. The complete MLflow file-store remains an external dependency. The retained references establish checkpoint identity and selected results. A full replay of the tracking UI requires the original run metadata, metric series and artifacts. The verified local V3 application runs with Next.js, FastAPI and PostgreSQL. Cloud deployment requires provider project access and an approved audience. This academic package contains no real serving banks or weights.
+The six original neural checkpoint records link saved run IDs, validation AP, best epochs and verified hashes. The complete MLflow file-store remains an external dependency. The retained references establish checkpoint identity and selected results. A full replay of the tracking UI requires the original run metadata, metric series and artifacts.
+
+The platform (Next.js, FastAPI and PostgreSQL) is deployed at https://cellscope-ai-gilt.vercel.app, with the research workspace at /workspace. It was redeployed and verified in a browser on 3 December 2026. Its content falls into four categories:
+
+- **Public demonstration (no token):** example molecules with computed RDKit conformers, recorded aggregate evaluation results and all 18 workspace modules.
+- **Authenticated research functions (team-issued token):** original-space OpenPhenom cosine retrieval over the 40 frozen V03 catalog compounds, and saved research notes. Requests without a valid token are rejected.
+- **Previous private experiments:** the historical Chemical KNN replay and its serving parity were verified in a private deployment. The KNN serving bank is not imported into the hosted deployment, so KNN ranking is disabled there; its results appear only as recorded evaluation.
+- **Restricted or pending:** evidence-gated modules remain empty until independently reviewed evidence is imported. Raw microscopy experiments and supervised Siamese retrieval are pending.
+
+This academic package contains no serving banks, model weights or credentials.
 
 ## Sources
 
