@@ -12,6 +12,8 @@ import { RetrievalEvidence } from "../components/retrieval-evidence";
 import advancedValidation from "../../../research/advanced_validation_summary.json";
 import member05 from "../../../research/member05_historical.json";
 import { Architecture } from "../components/architecture";
+import fixtures from "../components/demo-molecules.json";
+import publicSnapshot from "../../../api/research_snapshot.json";
 import { ArtifactProjection, type Projection } from "../components/artifact-projection";
 
 const MolecularScene = dynamic(() => import("../components/scenes").then(m => m.MoleculeScene), { ssr: false });
@@ -38,6 +40,31 @@ type Ranking = { compound_id: string; model: { model_id: string; revision: strin
 type Note = { id: number; text: string; created_at: string };
 
 const endpoint = "/api/cellscope";
+const { metrics: publicMetrics, ...publicSummary } = publicSnapshot;
+const publicCatalog: Catalog = {
+  snapshot: publicSummary,
+  reported_metrics: publicMetrics.map(row => ({
+    ...row, metric: "morphology_reconstruction_cosine", split: "validation",
+    source: publicSummary.source, status: publicSummary.status,
+  })),
+  workspace_storage: false,
+  artifacts: [{
+    id: "public-demo", revision: "v1", source: "Public molecule examples and recorded aggregate results.",
+    compounds: fixtures.compounds, evidence: [], metrics: [], runs: [],
+  }],
+};
+const publicStructures = new Map<string, Molecule>(
+  Object.entries(fixtures.structures).map(([key, value]) => [key, {
+    ...value,
+    atoms: value.atoms.map(({ element, position: [x, y, z] }) => ({ element, position: [x, y, z] })),
+    bonds: value.bonds.map(([first, second, order]) => [first, second, order]),
+  }]),
+);
+
+class RequestError extends Error {
+  constructor(readonly status: number) { super(`Request failed (${status}).`); }
+}
+
 const metricsLabel: Record<string, string> = { morphology_reconstruction_cosine: "Morphology reconstruction cosine", macro_ap: "Retrieval macro AP",
   recall_at_5: "Retrieval recall at 5", recall_at_10: "Retrieval recall at 10", mrr: "Retrieval mean reciprocal rank" };
 const availableModules = sections.flatMap(([, list]) => [...list]);
@@ -132,11 +159,16 @@ export default function WorkspacePage() {
   const [finalDemo, setFinalDemo] = useState(false);
   const [dark, setDark] = useState(true);
   const [menu, setMenu] = useState(true);
-  const [catalog, setCatalog] = useState<Catalog | null>(null);
+  const [privateCatalog, setCatalog] = useState<Catalog | null>(null);
+  const catalog = privateCatalog ?? publicCatalog;
+  const publicDemo = privateCatalog === null;
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
-  const [connection, setConnection] = useState("Connecting");
+  const [connection, setConnection] = useState("Public demo");
   const [token, setToken] = useState("");
-  const [acceptedToken, setAcceptedToken] = useState("");
+  const [access, setAccess] = useState({ token: "", attempt: 0 });
+  const acceptedToken = access.token;
+  const [offlineShell, setOfflineShell] = useState(false);
+  const notesRequest = useRef(0);
   const [globalSearch, setGlobalSearch] = useState("");
   const moleculeRequest = useRef(0);
   const rankingRequest = useRef(0);
@@ -160,36 +192,72 @@ export default function WorkspacePage() {
   const [noteStatus, setNoteStatus] = useState("");
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.hash.startsWith("#/workspace") ? window.location.hash.split("?")[1] : window.location.search);
+    const offlineRoute = window.location.hash.startsWith("#/workspace") &&
+      (window.location.protocol === "file:" || Boolean(document.getElementById("cellscope-root")));
+    setOfflineShell(offlineRoute);
+    const params = new URLSearchParams(offlineRoute ? window.location.hash.split("?")[1] : window.location.search);
     const query = params.get("module");
     setFinalDemo(params.get("demo") === "1");
     if (query && availableModules.includes(query as never)) setActive(query);
     try { setDark(localStorage.getItem("cellscope-v2-theme") !== "light"); } catch { setDark(true); }
-    setMenu(window.innerWidth >= 760);
+    const desktop = window.matchMedia("(min-width: 760px)");
+    const syncMenu = () => setMenu(desktop.matches);
+    syncMenu();
+    desktop.addEventListener("change", syncMenu);
+    return () => desktop.removeEventListener("change", syncMenu);
   }, []);
   async function request<T>(path: string, init: RequestInit = {}, access = acceptedToken): Promise<T> {
     const response = await fetch(`${endpoint}${path}`, {
-      ...init, headers: { "Content-Type": "application/json", ...(access ? { "X-Research-Token": access } : {}) },
+      cache: "no-store", ...init, headers: { "Content-Type": "application/json", ...(access ? { "X-Research-Token": access } : {}) },
     });
     if (!response.ok) {
       const payload = await response.json().catch(() => ({}));
-      throw Error(typeof payload.detail === "string" ? payload.detail : `Request failed (${response.status}).`);
+      const error = new RequestError(response.status);
+      if (typeof payload.detail === "string") error.message = payload.detail;
+      throw error;
     }
     return response.json() as Promise<T>;
   }
   useEffect(() => {
-    let active = true;
-    Promise.allSettled([request<Catalog>("/v1/research/catalog", {}, acceptedToken), request<Workspace>("/v1/workspace")])
-      .then(([data, state]) => {
-        if (!active) return;
-        if (state.status === "fulfilled") setWorkspace(state.value);
-        if (data.status === "fulfilled") { setCatalog(data.value); setConnection(data.value.offline ? "Offline preview" : "Connected"); }
-        else { setCatalog(null); setConnection(state.status === "fulfilled" ? "Catalog unavailable" : "API unavailable"); }
-      });
-    return () => { active = false; };
-    // The accepted token is the only input to the catalog connection.
+    if (!offlineShell && !acceptedToken) return;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort("timeout"), 12000);
+    const init = { signal: controller.signal };
+    request<Catalog>("/v1/research/catalog", init, acceptedToken)
+      .then(async data => {
+        if (controller.signal.aborted) return;
+        selectCompound(null);
+        setComparison("");
+        setCatalog(data);
+        setConnection(data.offline ? "Offline preview" : data.preview_mode ? "Local preview" : "Connected");
+        try {
+          const state = await request<Workspace>("/v1/workspace", init);
+          if (!controller.signal.aborted) setWorkspace(state);
+        } catch {
+          // Catalog access does not depend on the optional workspace status endpoint.
+        }
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted && controller.signal.reason !== "timeout") return;
+        setCatalog(null);
+        setConnection(error instanceof RequestError && [401, 403].includes(error.status)
+          ? "Access token rejected. Check your token and retry."
+          : "Research catalog is unavailable. Try again or continue with the public demo.");
+      })
+      .finally(() => window.clearTimeout(timeout));
+    return () => { window.clearTimeout(timeout); controller.abort(); };
+    // Only an explicit access attempt or the standalone offline shell loads the catalog.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [acceptedToken]);
+  }, [access, offlineShell]);
+  function changeAccess(nextToken: string) {
+    notesRequest.current++;
+    setCatalog(null); setWorkspace(null); setNotes([]); setNote(""); setNoteStatus(""); setNotesBusy(false);
+    setGlobalSearch(""); setSearch(""); setComparison(""); setAnswered(""); setQuestion("");
+    setRetrievalMethod("openphenom_cosine"); selectCompound(null);
+    setConnection(nextToken ? "Connecting" : "Public demo");
+    setAccess(previous => ({ token: nextToken, attempt: previous.attempt + 1 }));
+    setToken("");
+  }
   function go(module: string) {
     setActive(module); setSearch("");
     if (module === "Interactive Molecular Viewer" && selected?.smiles && !mol && !molStatus) void inspect(selected.smiles);
@@ -231,6 +299,12 @@ export default function WorkspacePage() {
     if (!value.trim()) return;
     const generation = ++moleculeRequest.current;
     setMol(null); setMolStatus("Computing molecular properties…"); setAtom(0); setAngle(0); setZoom(1);
+    if (publicDemo) {
+      const structure = publicStructures.get(value.trim());
+      setMol(structure ?? null);
+      setMolStatus(structure ? "" : "The public demo offers stored conformers for the example molecules.");
+      return;
+    }
     try {
       const result = await request<Molecule>("/v1/research/molecule", { method: "POST", body: JSON.stringify({ smiles: value }) });
       if (generation === moleculeRequest.current) { setMol(result); setMolStatus(""); }
@@ -261,11 +335,22 @@ export default function WorkspacePage() {
   }
   async function updateNotes(event?: FormEvent) {
     event?.preventDefault();
+    if (!catalog.workspace_storage) return;
+    const generation = ++notesRequest.current;
     try {
       setNotesBusy(true); setNoteStatus(event ? "Saving note…" : "Loading notes…");
-      if (event && note.trim()) { await request("/v1/research/notes", { method: "POST", body: JSON.stringify({ text: note }) }); setNote(""); }
-      setNotes(await request<Note[]>("/v1/research/notes")); setNoteStatus("");
-    } catch (error) { setNoteStatus((error as Error).message); } finally { setNotesBusy(false); }
+      if (event && note.trim()) {
+        await request("/v1/research/notes", { method: "POST", body: JSON.stringify({ text: note }) });
+        if (generation !== notesRequest.current) return;
+        setNote("");
+      }
+      const result = await request<Note[]>("/v1/research/notes");
+      if (generation === notesRequest.current) { setNotes(result); setNoteStatus(""); }
+    } catch (error) {
+      if (generation === notesRequest.current) setNoteStatus((error as Error).message);
+    } finally {
+      if (generation === notesRequest.current) setNotesBusy(false);
+    }
   }
   const demoCompound = compounds.find(compound => compound.id === (catalog?.demonstration_compound ?? artifacts.find(artifact => artifact.reference_count && artifact.demonstration_compound)?.demonstration_compound)) ?? compounds.find(compound => compound.morphology);
   const historicalDemo = artifacts.find(artifact => artifact.historical_knn_ready)?.demonstration_compound;
@@ -344,7 +429,7 @@ export default function WorkspacePage() {
           <option value="openphenom_cosine">OpenPhenom cosine</option><option value="historical_chemical_knn" disabled={!artifacts.some(a => a.historical_knn_ready)}>Chemical KNN · historical IC50 research</option><option value="chemical_knn" disabled={!artifacts.some(a => a.reviewed_knn_ready)}>Chemical KNN · independently reviewed</option>
         </select></label><p>{selected ? `Selected compound: ${selected.label}` : "Select an imported compound first."}</p>
         <div className="form-row"><button className="button secondary" onClick={() => go("Compound Intelligence")}>Choose compound</button>
-        <button className="button primary" disabled={!selected || (catalog?.internal_demo && selected.id !== catalog.demonstration_compound) || rankingStatus.startsWith("Requesting")} onClick={() => void rank()}>Request target ranking</button></div>
+        <button className="button primary" disabled={publicDemo || !selected || (catalog?.internal_demo && selected.id !== catalog.demonstration_compound) || rankingStatus.startsWith("Requesting")} onClick={() => void rank()}>Request target ranking</button></div>
         {!workspace?.model && <State>{catalog?.internal_demo
           ? "This package contains a precomputed similarity analysis for the selected demonstration compound."
           : historicalCompound ? "Historical Chemical KNN is available for frozen catalog compounds. Candidate IC50 labels lack independent review."
@@ -458,9 +543,9 @@ export default function WorkspacePage() {
       break;
     case "Research Workspace":
       content = <Panel title="Private research notes"><p>Notes require internal authentication and configured PostgreSQL storage.</p>
-        <form onSubmit={updateNotes}><label>Research note<textarea value={note} onChange={e => setNote(e.target.value)} maxLength={5000} rows={4} /></label>
-          <div className="form-row"><button className="button primary" type="submit" disabled={notesBusy || !note.trim()}>Save note</button>
-          <button className="button secondary" type="button" disabled={notesBusy} onClick={() => void updateNotes()}>Load notes</button></div></form>
+        <form onSubmit={updateNotes}><label>Research note<textarea disabled={!catalog.workspace_storage} value={note} onChange={e => setNote(e.target.value)} maxLength={5000} rows={4} /></label>
+          <div className="form-row"><button className="button primary" type="submit" disabled={!catalog.workspace_storage || notesBusy || !note.trim()}>Save note</button>
+          <button className="button secondary" type="button" disabled={!catalog.workspace_storage || notesBusy} onClick={() => void updateNotes()}>Load notes</button></div></form>
         {noteStatus && <State role="status">{noteStatus}</State>}<ul className="plain-list">{notes.map(n => <li key={n.id}><span className="mono">{n.created_at}</span><p>{n.text}</p></li>)}</ul></Panel>;
       break;
     case "Research Report Generator":
@@ -499,16 +584,27 @@ export default function WorkspacePage() {
               {compound.label}<span>{compound.id}</span></button>) : <p role="status">No matching catalog compounds.</p>}
           </div>}
         </div>
-        {!catalog?.offline && <details className="access"><summary>Internal access <ChevronDown size={14} aria-hidden="true" /></summary>
-          <form className="form-row" onSubmit={e => { e.preventDefault(); if (token !== acceptedToken) { setCatalog(null); setNotes([]); setNote(""); setNoteStatus(""); setRanking(null); selectCompound(null); setConnection("Connecting"); setAcceptedToken(token); } }}>
+        {!offlineShell && <details className="access"><summary>Internal access <ChevronDown size={14} aria-hidden="true" /></summary>
+          <form className="form-row" onSubmit={e => { e.preventDefault(); if (token.trim()) changeAccess(token.trim()); }}>
             <label>Research access token<input type="password" value={token} autoComplete="off" onChange={e => setToken(e.target.value)} /></label>
-            <button className="button secondary">Connect catalog</button></form></details>}
+            <button className="button secondary" disabled={!token.trim() || connection === "Connecting"}>Connect catalog</button>
+            {acceptedToken && <button type="button" className="button secondary" onClick={() => changeAccess("")}>Return to public demo</button>}
+          </form>
+          <p className="fine">Use a token issued by the project team to open the private catalog.</p>
+        </details>}
+        {publicDemo && !offlineShell && <State>
+          <strong>Public demonstration.</strong> Explore example molecules and recorded aggregate evaluation results. Example conformers are computed geometry. Live ranking, research records and saved notes require internal access.
+          <div className="form-row">
+            <button className="button secondary" onClick={() => pick(compounds[0])}>Explore example molecules</button>
+            <button className="button secondary" onClick={() => go("Model Comparison")}>View recorded evaluation</button>
+          </div>
+        </State>}
         {catalog?.preview_mode && !catalog.internal_demo && <State>
           <strong>{catalog.offline ? "Offline design preview." : "Local preview."}</strong> Example catalog records are illustrative. Molecule geometry is computed from named SMILES.
           Live rankings, experimental evidence and research storage are unavailable in preview mode.
           {active === "Dashboard" && compounds[0] && <div><button className="link-button" onClick={() => pick(compounds[0])}>Open demonstration compound <ArrowUpRight size={14} /></button></div>}
         </State>}
-        {(finalDemo || catalog?.internal_demo) && <State>
+        {((finalDemo && !publicDemo) || catalog?.internal_demo) && <State>
           <strong>Competition demonstration.</strong> Research use only. Follow the research journey from structure to explanation and report.
           {demoCompound ? <div><button className="link-button" onClick={() => { setRetrievalMethod("openphenom_cosine"); pick(demoCompound); }}>Open internal demonstration compound <ArrowUpRight size={14}/></button></div>
             : <p>No original-space demo bundle is connected.</p>}
@@ -518,7 +614,7 @@ export default function WorkspacePage() {
         </State>}
         {active !== "Dashboard" && <h1 className="module-title">{active}</h1>}
         {connection === "Connecting" && <div className="v2-loading" role="status"><span/>Loading research workspace…</div>}
-        {connection !== "Connected" && connection !== "Offline preview" && connection !== "Connecting" && <State role="alert">{connection}. Check API access or your internal research token.</State>}
+        {!["Connected", "Offline preview", "Local preview", "Connecting", "Public demo"].includes(connection) && <State role="alert">{connection}</State>}
         <ResearchJourney go={go} compound={selected?.label??null}/>
         {active !== "Dashboard" && <ContextStrip module={active}/>}
         <div className="v2-view" key={active}>{!(active === "Explainable AI Center" && currentRanking?.targets.some(target => target.contributions?.length || target.neighbors?.length))

@@ -108,8 +108,9 @@ flowchart LR
 
 **Access**
 
-- The landing page, the methodology and the workspace interface are public.
-- Research data in the workspace requires a research access token. The project team issues it privately to authorized evaluators. Open **Workspace → Internal access**, enter the token and select **Connect catalog**.
+- The landing page, methodology, and recorded **Model Comparison** are public.
+- In this source revision, **Open workspace** starts with a public demonstration. Choose **Explore example molecules** for computed conformers or **View recorded evaluation** for historical validation results. This mode requires no catalog token or research API connection. The hosted site may show the previous access flow until the frontend is redeployed.
+- Research data in the workspace requires a research access token. The project team issues it privately to authorized evaluators. Open **Workspace → Internal access**, enter the token and select **Connect catalog**. **Return to public demo** clears the active research session in this source revision.
 - Tokens are never published in this repository. Without a token, research endpoints return HTTP 401.
 
 **What each part of the platform shows**
@@ -139,6 +140,13 @@ The hosted deployment does not serve Chemical KNN ranking. Both KNN options stay
 - Install the Python project locally with `python -m pip install -e '.[dev]'`, then run `python -m pytest`. For the platform and its authenticated modes, follow the [Docker and import guide](docs/platform/final_local_launch.md).
 - Build the [offline demonstration](platform/web/preview/) by running `npm ci` and `npm run preview:html` from `platform/web`. The academic offline version uses illustrative entities and reported aggregate results. Live scientific retrieval requires an authorized private deployment.
 - Consult the [evaluation protocol](docs/research/handoff_evaluation.md) for split and coverage rules. The historical test has already been inspected. Demonstrating prospective accuracy requires a fresh cohort and independent assay review.
+
+## Academic submission
+
+[Scientific report (PDF)](docs/submission/CellScope-AI-Final-Report.pdf) ·
+[Presentation](docs/submission/CellScope-AI-Final-Presentation.pptx) ·
+[Master notebook](notebooks/CellScope_AI.ipynb) ·
+[Team contributions](docs/submission/team_contributions.md)
 
 ## Acknowledgments
 

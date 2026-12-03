@@ -178,7 +178,7 @@ html {scroll-padding-top:75px}
  .v2-story{display:block;padding:44px 0}.v2-story-visual{position:static}.v2-story-list{margin-top:13px}
  .v2-story-stage,.v2-step-visual{min-height:230px}.v2-journey>.page-width{display:grid}
  .workspace-header{padding:0 10px;height:60px;min-height:60px}.workspace-header .wordmark{font-size:22px}
- .workspace-body.menu-open{grid-template-columns:1fr}.workspace-main{padding:14px 12px 40px}
+ .workspace-body.menu-open{grid-template-columns:minmax(0,1fr)}.workspace-main{padding:14px 12px 40px}
  .v2-command{padding:16px;align-items:flex-start;flex-direction:column;text-align:left}
  .v2-command h1{font-size:47px}.v2-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
  .v2-kpis button:nth-child(3){border-left:0}.v2-kpis button:nth-child(n+3){border-top:1px solid var(--line)}
