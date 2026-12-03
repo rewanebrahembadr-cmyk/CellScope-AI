@@ -84,6 +84,55 @@ flowchart LR
 
 [Demo walkthrough](docs/platform/final_demo_presentation.md)
 
+## Live research platform
+
+**Website:** [cellscope-ai-gilt.vercel.app](https://cellscope-ai-gilt.vercel.app) · research workspace at [/workspace](https://cellscope-ai-gilt.vercel.app/workspace)
+
+Production deployment verified on 3 December 2026: all 18 workspace modules were tested in the hosted environment, alongside authentication, note persistence, report export, responsive layouts at phone and tablet widths, and the offline fallback.
+
+**Deployment architecture**
+
+```mermaid
+flowchart LR
+    U[Browser] --> W[Next.js frontend<br/>Vercel]
+    W -- same-origin proxy --> A[FastAPI research API<br/>Vercel Python function, Frankfurt]
+    A -- TLS, verified certificate --> D[(PostgreSQL<br/>Neon, Frankfurt)]
+    I[Approved artifact importer<br/>trusted client] -- TLS, verified certificate --> D
+```
+
+- The API connects through a dedicated least-privilege database role. It can read the research catalog and add notes, and it cannot modify research tables or the schema.
+- Research artifacts are validated against the platform schema and imported directly into PostgreSQL once per revision. They are not part of any deployment bundle.
+- Protected API responses are marked `private, no-store`.
+
+**Technology stack:** Next.js, TypeScript, React Three Fiber / Three.js, FastAPI, Pydantic, Psycopg 3, PostgreSQL (Neon), RDKit, NumPy, MLflow experiment references.
+
+**Access**
+
+- The landing page, the methodology and the workspace interface are public.
+- Research data in the workspace requires a research access token. The project team issues it privately to authorized evaluators. Open **Workspace → Internal access**, enter the token and select **Connect catalog**.
+- Tokens are never published in this repository. Without a token, research endpoints return HTTP 401.
+
+**What each part of the platform shows**
+
+| Mode | Where | What it is |
+| --- | --- | --- |
+| Live computational inference | AI Target Prioritization, Explainable AI Center, Interactive Molecular Viewer | OpenPhenom cosine retrieval of the 40 frozen catalog compounds against 734 reference gene profiles, with per-dimension contributions. RDKit ETKDGv3 conformers are computed on request. |
+| Precomputed demonstration | Offline HTML build | A standalone file with a precomputed ranking and no network access, used as a fallback when the live service is unavailable. |
+| Historical model evaluation | Model Comparison, AI Architecture Explorer, Experiment History | The recorded results above. They are archived evaluations and were not re-run for the deployment. |
+| Illustrative visualizations | Landing-page cell anatomy, example molecules, dose control | Procedural or example content, labelled as illustrative. No measurement is implied. |
+| Evidence-gated | Biological Knowledge Graph, Gene and Pathway Explorer, Research Assistant, Dose Analysis | Remain empty until independently reviewed evidence or approved dose records are imported. No relationships are generated. |
+
+The hosted deployment does not serve Chemical KNN ranking. Both KNN options stay disabled until a reviewed or schema-validated replay artifact is imported. The recorded KNN results remain available as historical evaluation.
+
+**Scientific limitations**
+
+- Cosine scores are uncalibrated similarity hypotheses with no applicability threshold. Only frozen catalog profiles are eligible.
+- Historical IC50 candidate annotations have not undergone independent assay review.
+- Unknown compound–gene relationships are not confirmed negatives.
+- Explainability outputs describe model behaviour, not biological mechanism.
+- The original full MLflow file store is unavailable. Experiment History shows the recovered run references.
+- The platform is a research demonstration. It does not identify validated drug targets or establish clinical efficacy.
+
 ## Reproduce and demonstrate
 
 - Open the [14-phase master notebook](notebooks/CellScope_AI.ipynb) in Colab. Obtain authorized inputs via the [dataset access guide](docs/data/dataset_access_audit.md). Historical replay requires the frozen V03 artifacts separately.
