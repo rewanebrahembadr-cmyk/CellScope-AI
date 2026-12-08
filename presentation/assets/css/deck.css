@@ -201,3 +201,7 @@ body.mouse #ui{opacity:1}
 .ov-shot{position:absolute;right:0;top:232px;width:770px}
 .ov-shot .device{position:relative;left:auto;top:auto;width:770px;transform:perspective(2200px) rotateY(-7deg)}
 .ov-shot figcaption{margin-top:26px;text-align:right}
+
+/* slide 3, step 1: the camera is inside the cell, so organelles pass behind the caption — give it a frosted backing */
+.slide[data-scene="cell"] .cap > [data-only="1"] .lede{display:inline-block;margin-left:-24px;padding:14px 24px;border-radius:16px;background:rgba(252,250,246,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 40px rgba(20,22,28,.08)}
+.slide[data-scene="cell"][data-cur="1"] .chap{padding:6px 14px;margin:-6px -14px 0 0;border-radius:999px;background:rgba(252,250,246,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}

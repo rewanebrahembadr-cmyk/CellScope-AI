@@ -10,6 +10,7 @@ self-contained static page with real-time WebGL (Three.js) scientific visuals.
 | **Online** | <https://claude.ai/artifact/V56BAg86PgomyFKu7Mz94D> |
 | **Local folder build** | Open `index.html` in Chrome or Edge. Everything is local — no server and no internet needed. |
 | **Single-file offline build** | Open `CellScope-AI-Presentation-Offline.html`. One file, all fonts, images, video and 3D inlined. Safe to copy to a USB stick. |
+| **PowerPoint** | `docs/submission/CellScope-AI-Final-Presentation.pptx` — the same 23 scenes as 32 slides (one per reveal step), with clickable live-demo links and the recorded walkthrough embedded. The 3D scenes are captured as still images. |
 
 ## Controls
 

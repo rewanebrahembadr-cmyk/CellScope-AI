@@ -299,13 +299,15 @@
       update(t, dt) {
         const k = ease(2.2, dt);
         mol.rotation.y = t * .35; mol.rotation.x = Math.sin(t * .4) * .25;
-        const mx = state === 2 ? -3.3 : 0; mol.position.x = lerp(mol.position.x, mx, k);
+        // state 1 keeps the ring right of the headline and above the bottom labels
+        const mx = state === 2 ? -3.3 : state === 1 ? .8 : 0; mol.position.x = lerp(mol.position.x, mx, k);
+        const my = state === 1 ? .05 : 0; mol.position.y = lerp(mol.position.y, my, k);
         const ms = state === 0 ? .62 : .42; mol.scale.setScalar(lerp(mol.scale.x, ms, k));
         targets.forEach((m, i) => {
           const u = m.userData; let goal, sc, op;
           if (state === 0) { goal = tmp.set(Math.cos(u.ang) * 1.2, Math.sin(u.ang) * 1.2, -2); sc = .01; op = 0; }
-          else if (state === 1) { const a = u.ang + t * .08; goal = tmp.set(Math.cos(a) * 3.9, Math.sin(a) * 2.5 + u.tilt * .3, Math.sin(a * 2) * .6); sc = u.base * 1.4; op = 1; }
-          else { goal = tmp.set(1.6, 2.95 - u.rank * .54, 0); sc = (u.rank < 3 ? .25 : .2); op = 1; }
+          else if (state === 1) { const a = u.ang + t * .08; goal = tmp.set(.8 + Math.cos(a) * 2.8, .05 + Math.sin(a) * 1.85 + u.tilt * .2, Math.sin(a * 2) * .4); sc = u.base * 1.25; op = 1; }
+          else { goal = tmp.set(1.6, 2.5 - u.rank * .46, 0); sc = (u.rank < 3 ? .23 : .18); op = 1; }
           m.position.lerp(goal, k); const s = lerp(m.scale.x, sc, k); m.scale.setScalar(s);
           m.material.opacity = lerp(m.material.opacity, op, k);
           m.rotation.y += dt * .3; m.rotation.x += dt * .17;

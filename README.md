@@ -159,6 +159,9 @@ Navigate with `→` / `←` (or `Space`, `PageUp` / `PageDown`); `F` toggles ful
 See [`presentation/README.md`](presentation/README.md) for the scene order and the scientific
 wording rules it follows.
 
+A PowerPoint edition of the same deck, [`docs/submission/CellScope-AI-Final-Presentation.pptx`](docs/submission/CellScope-AI-Final-Presentation.pptx),
+has one slide per reveal step, clickable live-demo links and the embedded recorded walkthrough.
+
 The previous PPTX/PDF deck is kept as a backup in
 [`docs/submission/previous-presentation/`](docs/submission/previous-presentation/).
 
@@ -183,6 +186,7 @@ main file path `streamlit_app.py`. Static serving is already enabled in
 [Scientific report (PDF)](docs/submission/CellScope-AI-Final-Report.pdf) ·
 [Scientific report (DOCX)](docs/submission/CellScope-AI-Final-Report.docx) ·
 [Defense presentation](presentation/) ·
+[Presentation (PPTX)](docs/submission/CellScope-AI-Final-Presentation.pptx) ·
 [Master notebook](notebooks/CellScope_AI.ipynb) ·
 [Recorded execution outputs](notebooks/recorded_outputs/PROVENANCE.md) ·
 [Team contributions](docs/submission/team_contributions.md)
