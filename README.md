@@ -66,7 +66,7 @@ Predicted associations are research hypotheses. They do not establish direct mol
 
 Chemical KNN was selected using validation. The neural models were evaluated on validation only. The historical assay labels are rule-based IC50 candidates. Unmeasured interactions remain unknown. Fingerprint masking reduced gated fusion validation AP to 0.020357, indicating reliance on that channel in this trained model and cohort.
 
-[Scientific report](docs/submission/CellScope-AI-Final-Report.pdf) · [Defense slides](docs/submission/CellScope-AI-Final-Presentation.pptx) · [References](docs/research/literature_matrix.md) · [Team contributions](docs/submission/team_contributions.md)
+[Scientific report](docs/submission/CellScope-AI-Final-Report.pdf) · [Defense presentation](presentation/) · [References](docs/research/literature_matrix.md) · [Team contributions](docs/submission/team_contributions.md)
 
 ## Research workflow and platform
 
@@ -141,12 +141,32 @@ The hosted deployment does not serve Chemical KNN ranking. Both KNN options stay
 - Build the [offline demonstration](platform/web/preview/) by running `npm ci` and `npm run preview:html` from `platform/web`. The academic offline version uses illustrative entities and reported aggregate results. Live scientific retrieval requires an authorized private deployment.
 - Consult the [evaluation protocol](docs/research/handoff_evaluation.md) for split and coverage rules. The historical test has already been inspected. Demonstrating prospective accuracy requires a fresh cohort and independent assay review.
 
+## Defense presentation
+
+A 23-scene cinematic web presentation of the whole project, with real-time WebGL scientific
+visuals, lives in [`presentation/`](presentation/).
+
+**Open it online:** <https://claude.ai/artifact/V56BAg86PgomyFKu7Mz94D>
+
+**Open it locally — two ways, both fully offline:**
+
+- `presentation/index.html` — the folder build (all assets local, no server, no internet).
+- `presentation/CellScope-AI-Presentation-Offline.html` — one standalone file with every font,
+  image, video and script inlined; copy it anywhere and double-click it.
+
+Navigate with `→` / `←` (or `Space`, `PageUp` / `PageDown`); `F` toggles full screen; `Home` and
+`End` jump to the first and last scene. Verified in Chrome at 1920×1080, 1680×1050 and 1366×768.
+See [`presentation/README.md`](presentation/README.md) for the scene order and the scientific
+wording rules it follows.
+
+The previous PPTX/PDF deck is kept as a backup in
+[`docs/submission/previous-presentation/`](docs/submission/previous-presentation/).
+
 ## Academic submission
 
 [Scientific report (PDF)](docs/submission/CellScope-AI-Final-Report.pdf) ·
 [Scientific report (DOCX)](docs/submission/CellScope-AI-Final-Report.docx) ·
-[Presentation (PPTX)](docs/submission/CellScope-AI-Final-Presentation.pptx) ·
-[Presentation (PDF)](docs/submission/CellScope-AI-Final-Presentation.pdf) ·
+[Defense presentation](presentation/) ·
 [Master notebook](notebooks/CellScope_AI.ipynb) ·
 [Recorded execution outputs](notebooks/recorded_outputs/PROVENANCE.md) ·
 [Team contributions](docs/submission/team_contributions.md)

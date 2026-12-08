@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CellScope AI — Intelligent Drug Discovery & Target Prioritization</title>
+<meta name="claude:search" content="A cinematic 23-slide web presentation for CellScope AI, a student research project on AI-assisted drug target prioritization from cell morphology and molecular structure. Viewers move through it with arrow keys and full screen, seeing 3D cells and molecules, recorded evaluation charts, live platform links and a recorded demo video. It looks like a premium product-launch or biotech keynote deck in pearl and ivory tones. Also called the CellScope AI defense deck or final project presentation.">
+<link rel="stylesheet" href="assets/css/deck.css">
+</head>
+<body>
+<div id="bg">
+  <div class="bg-pearl" data-bg="pearl"></div><div class="bg-lilac" data-bg="lilac"></div><div class="bg-rose" data-bg="rose"></div>
+  <div class="bg-mint" data-bg="mint"></div><div class="bg-amber" data-bg="amber"></div><div class="bg-dual" data-bg="dual"></div><div class="bg-white" data-bg="white"></div>
+</div>
+<canvas id="gl"></canvas>
+<div id="labels3d"></div>
+
+<main id="stage">
+
+<!-- 01 OPENING -->
+<section class="slide s-open" data-bg="lilac" data-scene="cells" data-clear="0.16,0.5">
+  <div class="eyebrow t1">Digital Egypt Pioneers Initiative · Final Research Project</div>
+  <h1 class="t2">CellScope <em>AI</em></h1>
+  <div class="sub t3">Intelligent Drug Discovery &amp; Target Prioritization</div>
+  <div class="rule t3"></div>
+  <p class="tagline t3">Helping researchers prioritize potential drug targets<br>using cellular and molecular data.</p>
+  <div class="foot t3"><span class="tag ill">Illustrative 3D cells</span></div>
+</section>
+
+<!-- 02 PROBLEM -->
+<section class="slide" data-bg="pearl" data-scene="problem" data-steps="3" data-dim3d="3">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>01</b> · The problem &amp; what we built</div>
+  <div class="overlay-head" data-only="0,1,2">
+    <div class="eyebrow">A researcher has one compound</div>
+    <h2 class="h">Where should<br>the research <em>start?</em></h2>
+  </div>
+  <div class="flow" data-only="0,1,2"><span class="on">Compound</span><i></i><span data-flow="1">Potential targets</span><i></i><span data-flow="2">Prioritization</span></div>
+  <div class="corner-tag" data-only="0,1,2"><span class="tag ill">Illustrative</span></div>
+
+  <div class="overview" data-only="3">
+    <div class="ov-head">
+      <div class="eyebrow">CellScope AI in one slide</div>
+      <h2 class="h sm">From a crowded question<br>to a <em>short list</em> — and a platform.</h2>
+    </div>
+    <ol class="ov-list">
+      <li><b>Problem</b><span>One compound can act on far too many potential biological targets to investigate one by one.</span></li>
+      <li><b>Solution</b><span>Machine learning models rank those potential targets using cellular and molecular data.</span></li>
+      <li><b>Output</b><span>A prioritized research shortlist, with the evidence behind every score.</span></li>
+      <li><b>Final product</b><span>A full-stack research platform where a researcher can explore it all.</span></li>
+    </ol>
+    <figure class="ov-shot">
+      <div class="device"><div class="bar"><i></i><i></i><i></i><span>cellscope-ai-gilt.vercel.app</span></div><img src="assets/platform/home.png" alt="CellScope AI research platform, live"></div>
+      <figcaption><span class="tag live">Live platform · full reveal later</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 03 INSIDE THE CELL -->
+<section class="slide" data-bg="rose" data-scene="cell" data-steps="3">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>02</b> · Inside the cell</div>
+  <div class="overlay-head hide-on-2" style="top:150px">
+    <div class="eyebrow">What we actually observe</div>
+    <h2 class="h sm">The cell</h2>
+  </div>
+  <div class="cap">
+    <div data-only="0"><p class="lede">A living cell — its <b style="font-weight:500">shape</b> and <b style="font-weight:500">texture</b> can be measured.</p></div>
+    <div data-only="1"><p class="lede">Inside: the <b style="font-weight:500;color:var(--dapi)">nucleus</b> holding genetic material, and <b style="font-weight:500;color:var(--mito)">mitochondria</b>.</p></div>
+    <div data-only="2"><p class="lede">Exploded view of the main components.</p></div>
+    <div data-only="3" style="width:1150px">
+      <div class="eyebrow" style="margin-bottom:22px">The research idea</div>
+      <div style="display:flex;align-items:center;gap:18px;font:400 38px/1.1 var(--serif);white-space:nowrap">
+        <span>Compound <span style="color:var(--muted)">or</span> gene edit</span><span style="color:var(--muted)">→</span><span style="color:var(--actin)">cell appearance changes</span><span style="color:var(--muted)">→</span><span>a measurable profile</span>
+      </div>
+      <p class="small" style="margin-top:18px">Similar changes can hint at related biology — a clue for prioritization, not proof.</p>
+    </div>
+  </div>
+  <div class="corner-tag"><span class="tag ill">Illustrative 3D model</span></div>
+</section>
+
+<!-- 04 WORKFLOW -->
+<section class="slide" data-bg="pearl" data-steps="5" id="s-wf">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>03</b> · Research workflow</div>
+  <div class="eyebrow" style="margin-top:70px">From a drop of compound to a reviewed shortlist</div>
+  <h2 class="h sm" style="margin-top:22px">The research journey</h2>
+  <div style="position:absolute;left:260px;top:604px;width:1400px;height:2px;background:rgba(21,23,28,.08)"></div><div class="wf-track" style="left:260px;top:604px;width:0"></div>
+  <div class="wf">
+    <div class="st" data-step="0"><div class="art"><svg viewBox="0 0 220 220"><ellipse cx="110" cy="158" rx="82" ry="46" fill="#F7E3EC" stroke="#C9457A" stroke-width="2"/><ellipse cx="102" cy="160" rx="27" ry="18" fill="#DCDFFB" stroke="#4B57D1" stroke-width="2"/><circle cx="140" cy="150" r="4" fill="#178F7D"/><circle cx="70" cy="168" r="3.5" fill="#178F7D"/><path d="M160 18 l16 9 -40 70 -9 4 -1 -10z" fill="#fff" stroke="#3F444F" stroke-width="2" stroke-linejoin="round"/><path d="M128 104 c-6 9 -8 14 -4 18 4 4 11 1 11 -5 0 -4 -3 -8 -7 -13z" fill="#4B57D1" opacity=".8"/></svg></div><div class="dot"></div><div class="k">01</div><h3>Chemical<br>perturbation</h3><p>Treat cells with a compound</p></div>
+    <div class="st" data-step="1"><div class="art"><svg viewBox="0 0 220 220"><defs><radialGradient id="fl1"><stop offset="0" stop-color="#8FA0FF"/><stop offset="1" stop-color="#4B57D1" stop-opacity="0"/></radialGradient></defs><circle cx="110" cy="110" r="92" fill="#06070B"/><g opacity=".95"><ellipse cx="80" cy="85" rx="34" ry="24" fill="none" stroke="#E86AA6" stroke-width="2.5" opacity=".8"/><ellipse cx="80" cy="85" rx="12" ry="10" fill="url(#fl1)"/><ellipse cx="140" cy="100" rx="30" ry="22" fill="none" stroke="#E86AA6" stroke-width="2.5" opacity=".8" transform="rotate(25 140 100)"/><ellipse cx="140" cy="100" rx="11" ry="9" fill="url(#fl1)"/><ellipse cx="105" cy="150" rx="36" ry="22" fill="none" stroke="#E86AA6" stroke-width="2.5" opacity=".8" transform="rotate(-10 105 150)"/><ellipse cx="105" cy="150" rx="12" ry="9" fill="url(#fl1)"/><g stroke="#5CE0A0" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M62 80l6 4"/><path d="M95 95l5-3"/><path d="M128 110l7 2"/><path d="M150 88l4 6"/><path d="M88 152l6-2"/><path d="M120 158l5 3"/></g></g><circle cx="110" cy="110" r="92" fill="none" stroke="#fff" stroke-width="7"/><circle cx="110" cy="110" r="100" fill="none" stroke="#3F444F" stroke-opacity=".25"/></svg></div><div class="dot"></div><div class="k">02</div><h3>Cellular<br>imaging</h3><p>Microscopy captures the change</p></div>
+    <div class="st" data-step="2"><div class="art"><svg viewBox="0 0 220 220" id="wf-feat"></svg></div><div class="dot"></div><div class="k">03</div><h3>Numerical<br>features</h3><p>Each well becomes numbers</p></div>
+    <div class="st" data-step="3"><div class="art"><svg viewBox="0 0 220 220" id="wf-model"></svg></div><div class="dot"></div><div class="k">04</div><h3>AI<br>models</h3><p>Learn which targets fit</p></div>
+    <div class="st" data-step="4"><div class="art"><svg viewBox="0 0 220 220" id="wf-rank"></svg></div><div class="dot"></div><div class="k">05</div><h3>Target<br>ranking</h3><p>An ordered shortlist</p></div>
+    <div class="st" data-step="5"><div class="art"><svg viewBox="0 0 220 220"><rect x="46" y="28" width="112" height="146" rx="10" fill="#fff" stroke="#3F444F" stroke-width="2"/><g stroke="#C8C3B8" stroke-width="5" stroke-linecap="round"><path d="M66 58h70"/><path d="M66 78h56"/><path d="M66 98h64"/><path d="M66 118h44"/></g><path d="M66 140l10 10 20-22" fill="none" stroke="#178F7D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="148" r="30" fill="rgba(201,205,246,.35)" stroke="#4B57D1" stroke-width="5"/><path d="M171 170l22 22" stroke="#4B57D1" stroke-width="9" stroke-linecap="round"/></svg></div><div class="dot"></div><div class="k">06</div><h3>Evidence<br>review</h3><p>Researchers check the sources</p></div>
+  </div>
+</section>
+
+<!-- 05 DATA COLLECTION -->
+<section class="slide" data-bg="mint" data-steps="2" id="s-data">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>04</b> · Data collection</div>
+  <div class="eyebrow" style="margin-top:70px">Source · Recursion RxRx3-core · OpenPhenom</div>
+  <h2 class="h sm" style="margin-top:22px">From plates to <em>numbers</em></h2>
+  <div class="plate-wrap" data-step="0">
+    <div class="plate"><svg viewBox="0 0 716 466" id="plate"></svg></div>
+    <div class="zoom" style="left:560px;top:70px;width:290px;height:290px"><canvas id="micro1"></canvas></div>
+    <div style="position:absolute;left:880px;top:150px;text-align:left;width:270px" class="small"><b style="font-weight:500;color:var(--ink)">Original:</b> multichannel microscopy images<br><span class="mono" style="font-size:14px">raw images were not transferred</span></div>
+  </div>
+  <div data-step="1" style="position:absolute;left:180px;top:830px;width:900px">
+    <div class="small" style="margin-bottom:14px"><b style="font-weight:600;color:var(--ink)">What we used:</b> precomputed <b style="font-weight:600;color:var(--ink)">OpenPhenom</b> embeddings — one 384-number profile per well.<br>OpenPhenom is a pretrained feature extractor released by Recursion. We used its output as input data; we did not train it.</div>
+    <canvas id="strip1" class="vec-strip" style="width:900px;height:58px"></canvas>
+  </div>
+  <div class="figs" data-step="2">
+    <div class="row"><span class="num">222,601</span><span class="lbl">wells aligned with<br>their embeddings</span></div>
+    <div class="row"><span class="num">384</span><span class="lbl">OpenPhenom features<br>per well</span></div>
+    <div class="row"><span class="num">1,674</span><span class="lbl">compound treatments<br>(raw labels)</span></div>
+    <div class="row"><span class="num">4,432</span><span class="lbl">CRISPR gene-edit<br>treatments (raw labels)</span></div>
+    <div class="row"><span class="num">180</span><span class="lbl">experiments</span></div>
+    <div class="small" style="margin-top:16px;font-size:15px">Team-reported audit · plate and microscopy visuals are illustrative</div>
+  </div>
+</section>
+
+<!-- 06 EDA -->
+<section class="slide" data-bg="pearl" data-steps="2" id="s-eda">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>05</b> · Data understanding</div>
+  <div class="eyebrow" style="margin-top:70px">Recorded outputs · training annotations</div>
+  <h2 class="h sm" style="margin-top:22px">What the labels <em>look like</em></h2>
+  <div style="position:absolute;left:120px;top:370px;width:800px" data-step="0">
+    <div class="eyebrow" style="color:var(--ink2);margin-bottom:26px">Measurement type</div>
+    <svg id="eda1" width="800" height="196" class="chart"></svg>
+    <div class="eyebrow" style="color:var(--ink2);margin:40px 0 26px">Annotation source · top 5</div>
+    <svg id="eda2" width="800" height="285" class="chart"></svg>
+  </div>
+  <div style="position:absolute;left:1060px;top:400px;width:740px" data-step="1">
+    <div class="eyebrow" style="color:var(--ink2);margin-bottom:26px">How many compound groups have a known candidate?</div>
+    <svg id="eda3" width="740" height="330" class="chart"></svg>
+    <p class="lede" style="font-size:26px;margin-top:20px">Only about <b style="font-weight:500">1 in 4</b> structural groups carries a candidate label — the rest stay unlabeled, not negative.</p>
+  </div>
+  <div class="src" data-step="2" style="max-width:1500px">Labels: historical rule-based IC50 candidates (not independently reviewed). Initial Colab EDA plots were not retained — only recorded outputs are shown.</div>
+</section>
+
+<!-- 07 PREPROCESSING -->
+<section class="slide" data-bg="dual" data-steps="2" id="s-prep">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>06</b> · Data preprocessing</div>
+  <div class="eyebrow" style="margin-top:70px">Clean · filter · split</div>
+  <h2 class="h sm" style="margin-top:22px">A fair <em>test</em> starts here</h2>
+  <svg id="funnel" width="1680" height="300" style="position:absolute;left:120px;top:340px" data-step="0"></svg>
+  <div id="split" style="position:absolute;left:120px;top:640px;width:860px" data-step="1"></div>
+  <div style="position:absolute;left:1080px;top:610px;width:720px" data-step="2">
+    <svg id="groups" width="720" height="300"></svg>
+  </div>
+</section>
+
+<!-- 08 FEATURES -->
+<section class="slide s-feat" data-bg="lilac" data-steps="3" id="s-feat">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>07</b> · Feature engineering</div>
+  <div class="eyebrow" style="margin-top:70px">Three ways to turn biology and chemistry into numbers — these are the model inputs</div>
+  <h2 class="h sm" style="margin-top:22px">Three <em>languages</em>, one question</h2>
+  <div class="lanes">
+    <div class="lane l0"><div class="vis" id="lane0"></div><div class="k">Cell → vector</div><h3>Morphological embedding</h3><p>The cell’s appearance as 384 numbers, from pretrained OpenPhenom</p></div>
+    <div class="lane l1"><div class="vis" id="lane1"></div><div class="k">Molecule → bits</div><h3>Morgan fingerprint</h3><p>Which small chemical patterns exist: 2,048 on/off bits</p></div>
+    <div class="lane l2"><div class="vis" id="lane2"></div><div class="k">Molecule → graph</div><h3>Molecular graph</h3><p>Atoms become nodes, bonds become edges</p></div>
+  </div>
+</section>
+
+<!-- 09 TUNING -->
+<section class="slide" data-bg="amber" data-steps="1" id="s-tune">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>08</b> · Hyperparameter tuning</div>
+  <div class="eyebrow" style="margin-top:70px">Try settings · score on validation · keep the best</div>
+  <h2 class="h sm" style="margin-top:22px">Tuning on <em>validation</em> only</h2>
+  <figure style="position:absolute;left:120px;top:350px;width:980px" data-step="0">
+    <img src="assets/fig/phase07_trials.png" alt="Phase 07 search trials per model, validation macro AP" style="width:980px;border-radius:14px;box-shadow:0 40px 80px -40px rgba(40,30,10,.35);background:#fff;padding:18px">
+    <figcaption class="small" style="margin-top:14px"><span class="tag rec">Recorded</span>&nbsp; Phase 07 search — each dot is one trial (validation Macro AP)</figcaption>
+  </figure>
+  <div style="position:absolute;left:1220px;top:360px;width:580px" data-step="1">
+    <ul class="tlist">
+      <li><b>KNN</b><span><span class="num" style="font-size:52px">k = 10</span><br><span class="small">neighbours · Tanimoto similarity</span></span></li>
+      <li><b>GNN</b><span><span class="num" style="font-size:52px">lr 0.003 · wd 0.03</span><br><span class="small">3 final seeds</span></span></li>
+      <li><b>FUSION</b><span><span class="num" style="font-size:52px">lr 0.003 · wd 0.03</span><br><span class="small">adaptive gated fusion · 3 final seeds</span></span></li>
+    </ul>
+    <p class="small" style="margin-top:26px">Selection was frozen before the test split was opened — once.</p>
+  </div>
+</section>
+
+<!-- 10 KNN -->
+<section class="slide" data-bg="lilac" data-steps="2" id="s-knn">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>09</b> · Model training · 1/3</div>
+  <div class="eyebrow" style="margin-top:70px">Similar molecules often share targets</div>
+  <h2 class="h sm" style="margin-top:22px">Chemical <em>KNN</em></h2>
+  <svg id="knn" width="1680" height="760" style="position:absolute;left:120px;top:280px"></svg>
+  <div class="corner-tag"><span class="tag ill">Illustrative</span></div>
+</section>
+
+<!-- 11 GNN -->
+<section class="slide" data-bg="pearl" data-scene="gnn" data-steps="2">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>09</b> · Model training · 2/3</div>
+  <div class="overlay-head">
+    <div class="eyebrow">Learning from the molecule’s shape</div>
+    <h2 class="h">Molecular <em>GNN</em></h2>
+  </div>
+  <div class="cap" style="bottom:120px">
+    <div data-only="0"><p class="lede">Atoms are <b style="font-weight:500">nodes</b>. Bonds are <b style="font-weight:500">edges</b>.</p></div>
+    <div data-only="1"><p class="lede">Each round, every atom <b style="font-weight:500;color:var(--dapi)">exchanges messages</b> with its neighbours.</p></div>
+    <div data-only="2"><p class="lede">After a few rounds, the whole graph is summarised into one learned vector → target scores.</p><canvas id="strip2" class="vec-strip" style="width:620px;height:40px;margin-top:24px"></canvas></div>
+  </div>
+  <div class="corner-tag"><span class="tag ill">Illustrative 3D molecule</span></div>
+</section>
+
+<!-- 12 FUSION -->
+<section class="slide" data-bg="dual" data-steps="1" id="s-fus">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>09</b> · Model training · 3/3</div>
+  <div class="eyebrow" style="margin-top:70px">Combining sources of information</div>
+  <h2 class="h sm" style="margin-top:22px">Adaptive <em>gated</em> fusion</h2>
+  <svg id="fusion" width="1680" height="640" style="position:absolute;left:120px;top:330px"></svg>
+  <div class="corner-tag"><span class="tag ill">Concept diagram</span></div>
+</section>
+
+<!-- 13 EVALUATION -->
+<section class="slide" data-bg="pearl" data-steps="2" id="s-eval">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>10</b> · Model evaluation</div>
+  <div class="eyebrow" style="margin-top:70px">Validation · 64 compounds · Macro AP — ranking quality, not accuracy</div>
+  <h2 class="h sm" style="margin-top:22px">The simplest model <em>won</em></h2>
+  <div style="position:absolute;left:110px;top:350px;width:1020px" data-step="0">
+    <svg id="eval1" width="1020" height="600" class="chart"></svg>
+  </div>
+  <div style="position:absolute;left:1220px;top:316px;width:580px" data-step="1">
+    <div class="eyebrow" style="color:var(--dapi)">Chemical KNN · selected model</div>
+    <p class="small" style="margin-top:14px">Selected because it reached the highest validation Macro AP in the documented comparison. The selection was frozen before the historical test was opened.</p>
+    <table id="knntab" style="width:100%;margin-top:18px;border-collapse:collapse"></table>
+  </div>
+  <div class="src" data-step="2" style="max-width:1700px"><b style="font-weight:600;color:var(--ink)">Our models:</b> Chemical KNN, Molecular GNN and Adaptive Gated Fusion (plus linear baselines). <b style="font-weight:600;color:var(--ink)">Reference baselines:</b> OpenPhenom cosine retrieval and random. &nbsp;·&nbsp; Recall@K: share of known candidates found in the top K · MRR: how early the first hit appears · Reconstruction cosine (0.978 / 0.984 / 0.992) measures feature recovery in a separate experiment — it is not prediction accuracy and not target ranking.</div>
+</section>
+
+<!-- 14 ERROR ANALYSIS -->
+<section class="slide" data-bg="rose" data-steps="3" id="s-err">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>11</b> · Error analysis</div>
+  <div class="eyebrow" style="margin-top:70px">Why did the neural models trail?</div>
+  <h2 class="h sm" style="margin-top:22px">Following the <em>gap</em></h2>
+  <div id="err-gap" style="position:absolute;left:120px;top:360px;width:760px" data-step="0"></div>
+  <div style="position:absolute;left:1000px;top:350px;width:800px" data-step="1">
+    <div class="eyebrow" style="color:var(--ink2)">What the fusion gate trusted · mean weight</div>
+    <div id="gate" style="margin-top:26px"></div>
+  </div>
+  <div style="position:absolute;left:1000px;top:620px;width:800px" data-step="2">
+    <div class="eyebrow" style="color:var(--ink2)">Remove one stream at inference · fusion Macro AP</div>
+    <svg id="mask" width="800" height="270" class="chart" style="margin-top:18px"></svg>
+  </div>
+  <div style="position:absolute;left:120px;top:770px;width:780px" data-step="3">
+    <p class="lede" style="font-size:27px">With few, incomplete labels, <b style="font-weight:500">direct chemical similarity</b> was the strongest signal. Morphology may still help where chemical neighbours are weak — that needs a new evaluation.</p>
+  </div>
+</section>
+
+<!-- 15 XAI -->
+<section class="slide" data-bg="mint" data-steps="1" id="s-xai">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>12</b> · Explainable AI</div>
+  <div class="eyebrow" style="margin-top:70px">Every score can be traced back</div>
+  <h2 class="h sm" style="margin-top:22px">Why is this target <em>ranked high?</em></h2>
+  <svg id="xai" width="1680" height="620" style="position:absolute;left:120px;top:330px"></svg>
+  <div class="src">Example layout of a KNN explanation — values are illustrative. Explanations describe the model, not biological proof.</div>
+</section>
+
+<!-- 16 TRACKING -->
+<section class="slide" data-bg="amber" id="s-track">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>13</b> · Experiment tracking</div>
+  <div class="eyebrow" style="margin-top:70px">MLflow · hashes · frozen splits</div>
+  <h2 class="h sm" style="margin-top:22px">Every result has a <em>receipt</em></h2>
+  <div id="ledger" style="position:absolute;left:120px;top:360px;width:1680px"></div>
+</section>
+
+<!-- 17 PRODUCT REVEAL -->
+<section class="slide" data-bg="white" data-steps="1" id="s-reveal">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>14</b> · The platform</div>
+  <div style="position:absolute;left:120px;top:170px;width:640px">
+    <div class="eyebrow">Beyond the academic requirements</div>
+    <h2 class="h" style="margin-top:26px;font-size:110px">From notebook<br>to <em>platform.</em></h2>
+    <p class="lede" style="margin-top:34px">A full-stack research workspace where a researcher can explore compounds, structures and recorded evidence.</p>
+    <div style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap"><span class="tag live">Live · public demo</span><span class="tag">18 workspace modules</span></div>
+  </div>
+  <div class="device" style="left:820px;top:190px;width:1000px;transform:perspective(2400px) rotateY(-9deg) rotateX(2deg)" data-only="0"><div class="bar"><i></i><i></i><i></i><span>cellscope-ai-gilt.vercel.app</span></div><img src="assets/platform/home.png" alt="CellScope AI landing page"></div>
+  <div data-only="1">
+    <div class="device" style="left:820px;top:150px;width:760px;transform:perspective(2400px) rotateY(-10deg)"><div class="bar"><i></i><i></i><i></i><span>/workspace · Dashboard</span></div><img src="assets/platform/m_Dashboard.png" alt="Workspace dashboard"></div>
+    <div class="device" style="left:1030px;top:420px;width:760px;transform:perspective(2400px) rotateY(-10deg)"><div class="bar"><i></i><i></i><i></i><span>/workspace · Interactive Molecular Viewer</span></div><img src="assets/platform/caffeine.png" alt="Molecular viewer with caffeine conformer"></div>
+  </div>
+</section>
+
+<!-- 18 ARCHITECTURE -->
+<section class="slide" data-bg="pearl" data-steps="1" id="s-arch">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>14</b> · Architecture</div>
+  <div class="eyebrow" style="margin-top:70px">As deployed · verified 3 December 2026</div>
+  <h2 class="h sm" style="margin-top:22px">How the platform <em>works</em></h2>
+  <svg id="arch" width="1680" height="360" style="position:absolute;left:120px;top:360px"></svg>
+  <div style="position:absolute;left:120px;top:770px;width:1680px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px" data-step="1">
+    <div><span class="tag live">Live · no token</span><p class="small" style="margin-top:14px;color:var(--ink2)">Example molecules with RDKit 3D conformers, recorded results, all 18 modules</p></div>
+    <div><span class="tag rec">Team token</span><p class="small" style="margin-top:14px;color:var(--ink2)">Cosine retrieval over 40 frozen V03 compounds, saved research notes</p></div>
+    <div><span class="tag">Recorded only</span><p class="small" style="margin-top:14px;color:var(--ink2)">Chemical KNN ranking — verified privately, not served on the public deployment</p></div>
+    <div><span class="tag pend">Pending</span><p class="small" style="margin-top:14px;color:var(--ink2)">Evidence-gated modules, raw-microscopy experiments, supervised Siamese retrieval</p></div>
+  </div>
+</section>
+
+<!-- 19 LIVE DEMO -->
+<section class="slide" data-bg="lilac" id="s-live">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>15</b> · Live demo</div>
+  <div class="eyebrow" style="margin-top:70px">Opens in a new tab · this presentation stays here</div>
+  <h2 class="h" style="margin-top:22px">Let’s see it <em>live</em></h2>
+  <nav class="links">
+    <a href="https://cellscope-ai-gilt.vercel.app/" target="_blank" rel="noopener"><span class="n">01</span><span class="t">Main platform</span><span class="u">cellscope-ai-gilt.vercel.app</span><span class="arr">↗</span></a>
+    <a href="https://cellscope-ai-gilt.vercel.app/workspace" target="_blank" rel="noopener"><span class="n">02</span><span class="t">Research workspace</span><span class="u">…vercel.app/workspace</span><span class="arr">↗</span></a>
+    <a href="https://github.com/rewanebrahembadr-cmyk/CellScope-AI" target="_blank" rel="noopener"><span class="n">03</span><span class="t">GitHub repository</span><span class="u">github.com/…/CellScope-AI</span><span class="arr">↗</span></a>
+  </nav>
+  <div style="position:absolute;left:1260px;top:360px;width:540px">
+    <div class="eyebrow">Route</div>
+    <ul class="tlist" style="margin-top:14px">
+      <li><b>1</b><span>Landing page</span></li>
+      <li><b>2</b><span>Open the workspace</span></li>
+      <li><b>3</b><span>Example molecule in 3D</span></li>
+      <li><b>4</b><span>Model comparison</span></li>
+      <li><b>5</b><span>Architecture &amp; experiment history</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 20 RECORDED DEMO -->
+<section class="slide" data-bg="white" id="s-video">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>16</b> · Recorded demo</div>
+  <div class="eyebrow" style="margin-top:70px">Backup recording</div>
+  <h2 class="h sm" style="margin-top:22px">Recorded <em>walkthrough</em></h2>
+  <div class="device" style="left:420px;top:310px;width:1080px;background:#fff">
+    <div class="bar"><i></i><i></i><i></i><span>CellScope AI · offline demo build</span></div>
+    <video id="demoVideo" src="assets/media/CellScope-Recorded-Offline-Demo.webm" controls preload="metadata" playsinline poster="assets/media/poster.png" style="display:block;width:100%;background:#0b1512"></video>
+  </div>
+  <div class="src" style="left:420px">Short recording (10 s) of the offline demo build — not a recording of the live platform. Press play to start.</div>
+</section>
+
+<!-- 21 LIMITATIONS -->
+<section class="slide" data-bg="dual" data-steps="1">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>17</b> · Limitations &amp; future work</div>
+  <div class="eyebrow" style="margin-top:70px">Honest boundaries</div>
+  <h2 class="h sm" style="margin-top:22px">What we can’t claim — <em>yet</em></h2>
+  <div style="position:absolute;left:120px;top:360px;width:800px" data-step="0">
+    <div class="eyebrow" style="color:var(--actin)">Limitations</div>
+    <ul class="tlist" style="margin-top:12px">
+      <li><b>01</b><span>Labels are historical IC50 candidates, not independently reviewed</span></li>
+      <li><b>02</b><span>Small evaluation sets: 64 validation, 60 test compounds</span></li>
+      <li><b>03</b><span>The historical test was already inspected — not a fresh holdout</span></li>
+      <li><b>04</b><span>No verified dose information (dose coverage 0)</span></li>
+      <li><b>05</b><span>Raw microscopy images not used — precomputed embeddings only</span></li>
+    </ul>
+  </div>
+  <div style="position:absolute;left:1000px;top:360px;width:800px" data-step="1">
+    <div class="eyebrow" style="color:var(--mito)">Next steps</div>
+    <ul class="tlist" style="margin-top:12px">
+      <li><b>01</b><span>Independently reviewed assay labels</span></li>
+      <li><b>02</b><span>A fresh, scaffold-aware prospective evaluation</span></li>
+      <li><b>03</b><span>Raw-image experiments and supervised Siamese retrieval</span></li>
+      <li><b>04</b><span>Dose-aware learning once units are verified</span></li>
+      <li><b>05</b><span>Authorized KNN serving on the hosted platform</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 22 ACHIEVEMENTS -->
+<section class="slide" data-bg="amber" id="s-ach">
+  <div class="mark"><i></i>CellScope AI</div><div class="chap"><b>18</b> · Achievements</div>
+  <div class="eyebrow" style="margin-top:70px">Documented results only</div>
+  <h2 class="h sm" style="margin-top:22px">What we <em>delivered</em></h2>
+  <div id="ach" style="position:absolute;left:120px;top:350px;width:1680px"></div>
+</section>
+
+<!-- 23 TEAM & CLOSING -->
+<section class="slide s-team" data-bg="lilac" data-scene="cells" data-steps="1" data-clear="0.3,0.68">
+  <div class="eyebrow">The team</div>
+  <ul class="names">
+    <li>Rewan Ebrahem Badr (TL)</li>
+    <li>Saied Salah Saied</li>
+    <li>Youssef Wael Nagah</li>
+    <li>Rewan Mousa Abd Elaati</li>
+    <li>Mohamed Fathi Hamed</li>
+    <li>Mohamed Darwish Hemida</li>
+  </ul>
+  <div class="thanks" data-step="1">
+    <div class="eyebrow">CellScope AI · Intelligent Drug Discovery &amp; Target Prioritization</div>
+    <div class="h" style="margin-top:18px">Thank <em>you</em></div>
+  </div>
+</section>
+
+</main>
+
+<div id="progress"></div>
+<div id="ui"><span class="count" id="count"></span><button id="bPrev" aria-label="Previous">←</button><button id="bNext" aria-label="Next">→</button><button id="bFs" aria-label="Full screen">⤢</button></div>
+
+<script src="assets/lib/three.min.js"></script>
+<script src="assets/js/visuals.js"></script>
+<script src="assets/js/scenes3d.js"></script>
+<script src="assets/js/build.js"></script>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>
