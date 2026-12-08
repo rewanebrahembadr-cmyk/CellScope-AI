@@ -162,6 +162,22 @@ wording rules it follows.
 The previous PPTX/PDF deck is kept as a backup in
 [`docs/submission/previous-presentation/`](docs/submission/previous-presentation/).
 
+### Running it as a Streamlit app
+
+[`streamlit_app.py`](streamlit_app.py) hosts the presentation so it can be opened from a
+browser without cloning anything. It offers a full-screen link, an inline viewer and a
+download.
+
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+To deploy on Streamlit Community Cloud, point a new app at this repository, branch `main`,
+main file path `streamlit_app.py`. Static serving is already enabled in
+[`.streamlit/config.toml`](.streamlit/config.toml), so the deck is also reachable directly at
+`<app-url>/app/static/CellScope-AI-Presentation.html`.
+
 ## Academic submission
 
 [Scientific report (PDF)](docs/submission/CellScope-AI-Final-Report.pdf) ·

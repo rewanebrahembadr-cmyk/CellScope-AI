@@ -5779,7 +5779,9 @@ three/build/three.module.js:
     document.querySelectorAll("video").forEach(v => { if (!s.contains(v) && !v.paused) v.pause(); });
     progress.style.width = ((idx + (maxStep(s) ? step / (maxStep(s) + 1) : 0)) / (slides.length - 1) * 100) + "%";
     count.textContent = String(idx + 1).padStart(2, "0") + " / " + slides.length;
-    history.replaceState(null, "", "#" + (idx + 1) + (step ? "." + step : ""));
+    // Embedding contexts such as a srcdoc iframe refuse history writes; position tracking
+    // in the URL is a convenience, never a reason to stop rendering.
+    try { history.replaceState(null, "", "#" + (idx + 1) + (step ? "." + step : "")); } catch (err) { /* not available here */ }
   }
 
   function next() { const s = slides[idx]; if (step < maxStep(s)) step++; else if (idx < slides.length - 1) { idx++; step = 0; } render(); }
@@ -5817,9 +5819,10 @@ three/build/three.module.js:
   addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
   addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) (dx < 0 ? next : prev)(); tx = null; });
 
-  const m = /^#(\d+)(?:\.(\d+))?$/.exec(location.hash);
-  if (m) go(+m[1] - 1, +(m[2] || 0)); else go(0);
   window.Deck = { go, next, prev };
+  let m = null;
+  try { m = /^#(\d+)(?:\.(\d+))?$/.exec(location.hash); } catch (err) { /* not available here */ }
+  if (m) go(+m[1] - 1, +(m[2] || 0)); else go(0);
 })();
 
 </script>
